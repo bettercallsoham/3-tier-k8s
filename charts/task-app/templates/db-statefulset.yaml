@@ -1,0 +1,72 @@
+{{- if ne (int .Values.database.replicaCount) 1 }}
+{{- fail "database.replicaCount must be 1: this chart uses one writable PostgreSQL PVC" }}
+{{- end }}
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "taskapp.nameFor" (dict "root" . "suffix" "db") }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "taskapp.labels" (dict "root" . "component" "db") | nindent 4 }}
+spec:
+  serviceName: {{ include "taskapp.nameFor" (dict "root" . "suffix" "db-headless") }}
+  replicas: {{ .Values.database.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "taskapp.selectorLabels" (dict "root" . "component" "db") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "taskapp.selectorLabels" (dict "root" . "component" "db") | nindent 8 }}
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    spec:
+      containers:
+        - name: postgres
+          image: {{ printf "%s:%s" .Values.database.image.repository .Values.database.image.tag | quote }}
+          imagePullPolicy: {{ .Values.database.image.pullPolicy }}
+          args: ["postgres", "-p", {{ .Values.database.containerPort | quote }}]
+          ports:
+            - name: postgres
+              containerPort: {{ .Values.database.containerPort }}
+          env:
+            - name: POSTGRES_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: {{ include "taskapp.nameFor" (dict "root" . "suffix" "config") }}
+                  key: POSTGRES_DB
+            - name: POSTGRES_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: {{ include "taskapp.nameFor" (dict "root" . "suffix" "config") }}
+                  key: POSTGRES_USER
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "taskapp.dbSecretName" . }}
+                  key: POSTGRES_PASSWORD
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "pg_isready -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\" -p {{ .Values.database.containerPort }}"]
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            exec:
+              command: ["sh", "-c", "pg_isready -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\" -p {{ .Values.database.containerPort }}"]
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 3
+          resources:
+            {{- toYaml .Values.database.resources | nindent 12 }}
+      volumes:
+        - name: data
+          {{- if .Values.database.persistence.enabled }}
+          persistentVolumeClaim:
+            claimName: {{ include "taskapp.dbClaimName" . }}
+          {{- else }}
+          emptyDir: {}
+          {{- end }}

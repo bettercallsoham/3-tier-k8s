@@ -1,0 +1,13 @@
+Task app release {{ .Release.Name }} is installed in namespace {{ .Release.Namespace }}.
+
+Check the workloads:
+  kubectl get pods,services,pvc -n {{ .Release.Namespace }}
+
+Open the dashboard from a local terminal:
+  kubectl port-forward -n {{ .Release.Namespace }} svc/{{ include "taskapp.nameFor" (dict "root" . "suffix" "frontend") }} 8080:{{ .Values.frontend.service.port }}
+  # Browse http://localhost:8080
+
+Check API and database readiness:
+  curl http://localhost:8080/ready
+
+The database password comes from Secret {{ include "taskapp.dbSecretName" . }}.

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "taskapp.nameFor" (dict "root" . "suffix" "db-headless") }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "taskapp.labels" (dict "root" . "component" "db") | nindent 4 }}
+spec:
+  clusterIP: None
+  selector:
+    {{- include "taskapp.selectorLabels" (dict "root" . "component" "db") | nindent 4 }}
+  ports:
+    - name: postgres
+      port: {{ .Values.database.service.port }}
+      targetPort: postgres
