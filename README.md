@@ -1,7 +1,5 @@
 # 3-Tier Kubernetes Deployment & CI/CD Automation
 
-A DevOps portfolio project built around a functional task management application. Phase 1 implements the React dashboard, Express API, and PostgreSQL database. Later phases will add containers, Kubernetes, Helm, Jenkins, Ansible, Azure AKS/ACR, and Prometheus/Grafana.
-
 ## Problem and goals
 
 Many deployment demos lack a real application or hide the boundaries between tiers. This project keeps a usable application at the center so deployment and operations work can be measured against actual behavior. Goals include durable task data, clear health signals, tested API behavior, reproducible local setup, and a path to automated deployment.
@@ -24,7 +22,7 @@ flowchart LR
   Grafana[Grafana - planned] --> Prometheus
 ```
 
-Locally, Vite proxies API requests to Express. Express is the only component that connects to PostgreSQL. The planned cluster and CI/CD components shown above are not implemented in this phase.
+In local development, Vite proxies API requests to Express. In Docker, an unprivileged Nginx frontend serves the built React app and proxies `/api`, `/health`, and `/ready` to the `backend` service. Express connects to the `db` service. The planned cluster and CI/CD components shown above are not implemented yet.
 
 ## Current features
 
@@ -34,10 +32,11 @@ Locally, Vite proxies API requests to Express. Express is the only component tha
 - Liveness (`/health`) and database readiness (`/ready`) endpoints.
 - Versioned SQL migration and idempotent sample seed data.
 - Backend API tests and frontend API client test.
+- Multi-stage frontend and backend images, Compose health checks, and a persistent PostgreSQL volume.
 
 ## Technology stack
 
-React, TypeScript, Vite, Node.js, Express, PostgreSQL, Zod, Pino, and Vitest. Planned: Docker, Kubernetes, Helm, Jenkins, Ansible, Azure AKS/ACR, Prometheus, and Grafana.
+React, TypeScript, Vite, Node.js, Express, PostgreSQL, Zod, Pino, Vitest, Docker, Docker Compose, and Nginx. Planned: Kubernetes, Helm, Jenkins, Ansible, Azure AKS/ACR, Prometheus, and Grafana.
 
 ## Local development
 
@@ -67,6 +66,27 @@ npm.cmd run build
 
 The PostgreSQL integration test runs when `DATABASE_URL` is available in `backend/.env` or the environment. Otherwise it is skipped; the API tests still run with an in-memory repository.
 
+## Docker Compose
+
+Install Docker Engine with the Compose plugin (or Docker Desktop). Copy the example configuration, set a private database password, then build and start the stack:
+
+```powershell
+Copy-Item .env.example .env
+# Edit .env and set POSTGRES_PASSWORD to a private value.
+docker compose build
+docker compose up -d
+docker compose ps
+```
+
+Open `http://localhost:8080` (or the configured `FRONTEND_PORT`). The backend is also available at `http://localhost:3000` by default. The backend applies SQL migrations before starting. See [deployment.md](docs/deployment.md) for API, connectivity, persistence, shutdown, and debugging checks.
+
+```powershell
+docker compose logs -f backend
+docker compose down
+```
+
+`docker compose down` keeps the named PostgreSQL volume. Use `docker compose down --volumes` only when you intend to erase all stored tasks. Database credentials are read from the untracked `.env` file at container start and are not baked into either image.
+
 ## Repository map
 
 | Directory | Purpose |
@@ -75,13 +95,4 @@ The PostgreSQL integration test runs when `DATABASE_URL` is available in `backen
 | `backend/` | Express API, PostgreSQL access, migrations runner, tests |
 | `database/migrations/` | Versioned SQL schema |
 | `docs/` | Architecture, design, deployment, and troubleshooting notes |
-
-## Roadmap
-
-1. Repository foundation and three-tier application (current).
-2. Container images and local orchestration.
-3. Kubernetes manifests and Helm packaging.
-4. Jenkins pipeline, Ansible automation, and Azure deployment.
-5. Prometheus and Grafana monitoring.
-
-See [phases.md](phases.md) for the detailed phase requirements. Contributions should never include credentials or local `.env` files. Licensed under MIT.
+| `compose.yaml` | Local three-service stack and persistent volume |
