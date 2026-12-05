@@ -1,0 +1,10 @@
+# Local Docker Desktop compatibility: this host currently exposes cgroup v1.
+# Kubernetes v1.37 defaults to rejecting cgroup v1; this temporary fallback
+# applies only to the disposable kind cluster. Remove it on cgroup v2 hosts.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+kubeadmConfigPatches:
+  - |
+    kind: KubeletConfiguration
+    apiVersion: kubelet.config.k8s.io/v1beta1
+    failCgroupV1: false

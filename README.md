@@ -22,7 +22,7 @@ flowchart LR
   Grafana[Grafana - planned] --> Prometheus
 ```
 
-In local development, Vite proxies API requests to Express. In Docker, an unprivileged Nginx frontend serves the built React app and proxies `/api`, `/health`, and `/ready` to the `backend` service. Express connects to the `db` service. The planned cluster and CI/CD components shown above are not implemented yet.
+In local development, Vite proxies API requests to Express. In Docker and local Kubernetes, an unprivileged Nginx frontend serves the built React app and proxies `/api`, `/health`, and `/ready` to the `backend` Service. Express connects to the `db` Service. Azure AKS and CI/CD components shown above remain planned.
 
 ## Current features
 
@@ -33,10 +33,11 @@ In local development, Vite proxies API requests to Express. In Docker, an unpriv
 - Versioned SQL migration and idempotent sample seed data.
 - Backend API tests and frontend API client test.
 - Multi-stage frontend and backend images, Compose health checks, and a persistent PostgreSQL volume.
+- Local kind deployment with two frontend and two backend replicas, a persistent PostgreSQL StatefulSet, probes, and rolling updates.
 
 ## Technology stack
 
-React, TypeScript, Vite, Node.js, Express, PostgreSQL, Zod, Pino, Vitest, Docker, Docker Compose, and Nginx. Planned: Kubernetes, Helm, Jenkins, Ansible, Azure AKS/ACR, Prometheus, and Grafana.
+React, TypeScript, Vite, Node.js, Express, PostgreSQL, Zod, Pino, Vitest, Docker, Docker Compose, Nginx, Kubernetes, kind, and kubectl. Planned: Helm, Jenkins, Ansible, Azure AKS/ACR, Prometheus, and Grafana.
 
 ## Local development
 
@@ -96,3 +97,4 @@ docker compose down
 | `database/migrations/` | Versioned SQL schema |
 | `docs/` | Architecture, design, deployment, and troubleshooting notes |
 | `compose.yaml` | Local three-service stack and persistent volume |
+| `k8s/` | Declarative namespace, configuration, storage, Services, and workloads |

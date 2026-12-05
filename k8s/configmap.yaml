@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: task-app-config
+  namespace: task-app
+data:
+  PORT: "3000"
+  PGHOST: db
+  PGPORT: "5432"
+  PGUSER: task_app
+  PGDATABASE: task_app
+  POSTGRES_USER: task_app
+  POSTGRES_DB: task_app
+  FRONTEND_ORIGIN: http://localhost:8080
+  LOG_LEVEL: info

@@ -1,9 +1,27 @@
 import { readFile } from 'node:fs/promises';
+import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
+import type { PoolClient } from 'pg';
 import { createPool } from './pool.js';
 
 const pool = createPool();
-const client = await pool.connect();
+async function connectWithRetry(): Promise<PoolClient> {
+  for (let attempt = 1; attempt <= 30; attempt++) {
+    try { return await pool.connect(); }
+    catch (error) {
+      const code = (error as NodeJS.ErrnoException).code;
+      if (!['EAI_AGAIN', 'ENOTFOUND', 'ECONNREFUSED', 'ETIMEDOUT', '57P03'].includes(code ?? '') || attempt === 30) {
+        await pool.end();
+        throw error;
+      }
+      process.stderr.write(`Database unavailable (${code}); migration connection retry ${attempt}/30\n`);
+      await delay(2000);
+    }
+  }
+  throw new Error('Database connection attempts exhausted');
+}
+
+const client = await connectWithRetry();
 try {
   await client.query('BEGIN');
   await client.query('SELECT pg_advisory_xact_lock(780001)');
