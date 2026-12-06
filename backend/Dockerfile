@@ -14,7 +14,9 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY backend/package.json backend/package.json
 COPY frontend/package.json frontend/package.json
-RUN npm ci --omit=dev --workspace backend --include-workspace-root --no-audit --no-fund && npm cache clean --force
+RUN npm ci --omit=dev --workspace backend --include-workspace-root --no-audit --no-fund \
+    && npm cache clean --force \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 COPY --from=build /app/backend/dist backend/dist
 COPY database/migrations database/migrations
 WORKDIR /app/backend
