@@ -34,10 +34,11 @@ In local development, Vite proxies API requests to Express. In Docker and local 
 - Backend API tests and frontend API client test.
 - Multi-stage frontend and backend images, Compose health checks, and a persistent PostgreSQL volume.
 - Local kind deployment with two frontend and two backend replicas, a persistent PostgreSQL StatefulSet, probes, and rolling updates.
+- Parameterized Helm chart for installation, upgrades, and rollback.
 
 ## Technology stack
 
-React, TypeScript, Vite, Node.js, Express, PostgreSQL, Zod, Pino, Vitest, Docker, Docker Compose, Nginx, Kubernetes, kind, and kubectl. Planned: Helm, Jenkins, Ansible, Azure AKS/ACR, Prometheus, and Grafana.
+React, TypeScript, Vite, Node.js, Express, PostgreSQL, Zod, Pino, Vitest, Docker, Docker Compose, Nginx, Kubernetes, kind, kubectl, and Helm. Planned: Jenkins, Ansible, Azure AKS/ACR, Prometheus, and Grafana.
 
 ## Local development
 
@@ -98,3 +99,5 @@ docker compose down
 | `docs/` | Architecture, design, deployment, and troubleshooting notes |
 | `compose.yaml` | Local three-service stack and persistent volume |
 | `k8s/` | Declarative namespace, configuration, storage, Services, and workloads |
+| `charts/task-app/` | Helm chart and local development values |
+
