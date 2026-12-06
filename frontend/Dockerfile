@@ -9,6 +9,7 @@ COPY frontend/src frontend/src
 RUN npm run build --workspace frontend
 
 FROM nginxinc/nginx-unprivileged:stable-alpine AS production
+RUN apk upgrade --no-cache
 COPY frontend/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/frontend/dist /usr/share/nginx/html
 EXPOSE 8080
