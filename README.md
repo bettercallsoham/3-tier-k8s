@@ -101,3 +101,4 @@ docker compose down
 | `k8s/` | Declarative namespace, configuration, storage, Services, and workloads |
 | `charts/task-app/` | Helm chart and local development values |
 
+test auto trigger pipeline.
