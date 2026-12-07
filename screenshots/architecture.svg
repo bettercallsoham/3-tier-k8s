@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<filter id="rough" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="mk" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#343a40" stroke-width="1.8"/></marker>
+<marker id="mo" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#e8590c" stroke-width="1.8"/></marker>
+<marker id="mb" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1971c2" stroke-width="1.8"/></marker>
+<style>
+.bl{fill:#e7f5ff;stroke:#1971c2;stroke-width:2.5}
+.bd{fill:none;stroke:#1971c2;stroke-width:2.2;stroke-dasharray:10 6}
+.sd{fill:none;stroke:#868e96;stroke-width:2.2;stroke-dasharray:10 6}
+.or{fill:#ffe8cc;stroke:#e8590c;stroke-width:2}
+.od{fill:#fff9f0;stroke:#e8590c;stroke-width:2;stroke-dasharray:8 5}
+.gr{fill:#f1f3f5;stroke:#495057;stroke-width:2}
+.gn{fill:#d3f9d8;stroke:#2f9e44;stroke-width:2}
+.gd{fill:#fff;stroke:#2f9e44;stroke-width:2.2;stroke-dasharray:10 6}
+.ln{fill:none;stroke:#343a40;stroke-width:2.2;marker-end:url(#mk)}
+.lo{fill:none;stroke:#e8590c;stroke-width:2.2;marker-end:url(#mo)}
+.lb{fill:none;stroke:#1971c2;stroke-width:2.2;marker-end:url(#mb)}
+.ld{fill:none;stroke:#e8590c;stroke-width:2;stroke-dasharray:6 5}
+text{font-family:'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive;fill:#212529;text-anchor:middle;font-size:14px}
+.h{font-size:17px;font-weight:bold}.s{font-size:12px}.st{text-anchor:start}.en{text-anchor:end}
+</style>
+</defs>
+<rect width="1600" height="900" fill="#fff"/>
+
+<g filter="url(#rough)">
+<!-- section boundaries -->
+<rect class="sd" x="15" y="140" width="245" height="560" rx="10"/>
+<rect class="bl" x="280" y="140" width="380" height="560" rx="10"/>
+<rect class="od" x="300" y="180" width="340" height="495" rx="8"/>
+<rect class="bl" x="980" y="140" width="605" height="560" rx="10"/>
+<rect class="gd" x="992" y="180" width="581" height="505" rx="8"/>
+<rect class="bd" x="15" y="720" width="1570" height="165" rx="10"/>
+
+<!-- source -->
+<rect class="gr" x="30" y="175" width="215" height="40" rx="6"/>
+<circle class="gr" cx="55" cy="187" r="7"/><path class="gr" d="M55 194 V206 M47 199 H63 M55 206 L49 213 M55 206 L61 213"/>
+<rect class="gr" x="30" y="240" width="215" height="290" rx="6"/>
+<path class="ln" d="M137 215 V240"/>
+<path class="lo" d="M245 262 H320"/>
+
+<!-- jenkins stages -->
+<rect class="or" x="320" y="235" width="300" height="50" rx="6"/>
+<rect class="or" x="320" y="303" width="300" height="50" rx="6"/>
+<rect class="or" x="320" y="371" width="300" height="50" rx="6"/>
+<rect class="or" x="320" y="439" width="300" height="50" rx="6"/>
+<rect class="or" x="320" y="507" width="300" height="50" rx="6"/>
+<rect class="or" x="320" y="575" width="300" height="50" rx="6"/>
+<path class="lo" d="M470 285 V303 M470 353 V371 M470 421 V439 M470 489 V507 M470 557 V575"/>
+
+<!-- ACR + Helm -->
+<rect class="bl" x="710" y="370" width="190" height="150" rx="8"/>
+<rect class="gr" x="725" y="425" width="160" height="38" rx="5"/>
+<rect class="gr" x="725" y="472" width="160" height="38" rx="5"/>
+<rect class="or" x="720" y="565" width="170" height="70" rx="8"/>
+<path class="lo" d="M620 464 H710"/>
+<path class="lo" d="M620 600 H720"/>
+<path class="ld" d="M890 600 H1005 V265"/>
+<path class="lo" d="M1005 265 H1030 M1005 405 H1030 M1005 540 H1030"/>
+<path class="ln" d="M900 445 H980"/>
+
+<!-- browser + tiers -->
+<rect class="gr" x="1030" y="65" width="120" height="45" rx="6"/>
+<path class="ln" d="M1090 110 V240"/>
+<rect class="gr" x="1030" y="240" width="120" height="50" rx="6"/>
+<rect class="gr" x="1190" y="215" width="370" height="100" rx="6"/>
+<rect class="gn" x="1205" y="235" width="190" height="60" rx="6"/>
+<path class="ln" d="M1150 265 H1205"/>
+
+<rect class="gr" x="1030" y="375" width="120" height="60" rx="6"/>
+<rect class="gr" x="1190" y="345" width="370" height="120" rx="6"/>
+<rect class="gn" x="1205" y="365" width="190" height="40" rx="6"/>
+<rect class="gn" x="1205" y="415" width="190" height="40" rx="6"/>
+<path class="ln" d="M1150 395 L1205 385 M1150 415 L1205 435"/>
+<path class="ln" d="M1230 295 V330 H1090 V375"/>
+
+<rect class="gr" x="1030" y="510" width="120" height="60" rx="6"/>
+<rect class="gr" x="1190" y="495" width="370" height="95" rx="6"/>
+<rect class="gn" x="1205" y="515" width="190" height="55" rx="6"/>
+<path class="ln" d="M1150 541 H1205"/>
+<path class="ln" d="M1230 455 V480 H1090 V510"/>
+<rect class="gr" x="1205" y="620" width="170" height="50" rx="6"/>
+<rect class="gr" x="1420" y="620" width="140" height="50" rx="6"/>
+<path class="ln" d="M1300 570 V620"/>
+<path class="ln" d="M1375 645 H1420"/>
+
+<!-- identity -->
+<rect class="bl" x="300" y="785" width="230" height="60" rx="6"/>
+<rect class="bl" x="580" y="785" width="190" height="60" rx="6"/>
+<rect class="bl" x="820" y="785" width="190" height="60" rx="6"/>
+<rect class="bl" x="1060" y="785" width="230" height="60" rx="6"/>
+<rect class="bl" x="1340" y="785" width="220" height="60" rx="6"/>
+<path class="lb" d="M415 785 V700"/>
+<path class="lb" d="M530 815 H580 M770 815 H820 M1290 815 H1340"/>
+<path class="lb" d="M915 785 L1000 700"/>
+<path class="lb" d="M1175 785 V700"/>
+<rect class="bl" x="30" y="772" width="14" height="14"/><rect class="or" x="30" y="792" width="14" height="14"/><rect class="gn" x="30" y="812" width="14" height="14"/><rect class="gr" x="30" y="832" width="14" height="14"/>
+</g>
+
+<g>
+<text x="800" y="42" style="font-size:26px;font-weight:bold">Three-Tier Application on Azure Kubernetes Service (AKS)</text>
+<text x="137" y="162" class="h" style="font-size:15px">1 · Source Code Management</text>
+<text x="470" y="165" class="h">2 · Azure VM — Jenkins CI/CD</text>
+<text x="470" y="203" class="s">Jenkins Pipeline</text>
+<text x="1565" y="163" class="h en" style="font-size:19px">AKS Cluster - threetier-aks</text>
+<text x="1560" y="200" class="en" style="font-size:14px">namespace: task-app-helm</text>
+
+<text x="140" y="201">Developer</text>
+<text x="147" y="232" class="s st">git push</text>
+<text x="137" y="265" class="h">GitHub Repository</text>
+<text x="137" y="292" class="s">Application source code:</text>
+<text x="48" y="324" class="st" style="font-size:13px">• React Frontend</text>
+<text x="48" y="358" class="st" style="font-size:13px">• Node.js/Express.js Backend</text>
+<text x="48" y="392" class="st" style="font-size:13px">• PostgreSQL configuration</text>
+<text x="48" y="426" class="st" style="font-size:13px">• Dockerfiles</text>
+<text x="48" y="460" class="st" style="font-size:13px">• Helm Charts</text>
+<text x="48" y="494" class="st" style="font-size:13px">• Jenkinsfile</text>
+<text x="283" y="252" class="s">trigger</text>
+
+<text x="470" y="266">1 · Checkout</text>
+<text x="470" y="334">2 · Code Validation</text>
+<text x="470" y="402">3 · Docker Build</text>
+<text x="470" y="470">4 · Image Security</text>
+<text x="470" y="538">5 · Image Publishing</text>
+<text x="470" y="606">6 · Development Deployment</text>
+<text x="665" y="452" class="s">push images</text>
+
+<text x="805" y="392" class="h" style="font-size:14px">Azure Container</text>
+<text x="805" y="410" class="h" style="font-size:14px">Registry (ACR)</text>
+<text x="805" y="449" class="s">frontend image</text>
+<text x="805" y="496" class="s">backend image</text>
+<text x="805" y="596" class="h">Helm</text>
+<text x="805" y="618" class="s">helm deployment</text>
+<text x="945" y="588" class="s">deploys</text>
+<text x="940" y="436" class="s">image pull</text>
+
+<text x="1090" y="93">User Browser</text>
+<text x="1100" y="160" class="s st">HTTP</text>
+<text x="1090" y="262" class="s">Frontend</text><text x="1090" y="278" class="s">Service</text>
+<text x="1300" y="270">Frontend Pod</text>
+<text x="1478" y="262" class="s">Frontend</text><text x="1478" y="278" class="s">Deployment</text>
+<text x="1160" y="324" class="s">HTTP via Service</text>
+
+<text x="1090" y="402" class="s">Backend</text><text x="1090" y="418" class="s">Service</text>
+<text x="1300" y="391">Backend Pod 1</text>
+<text x="1300" y="441">Backend Pod 2</text>
+<text x="1478" y="395" class="s">Backend</text><text x="1478" y="411" class="s">Deployment</text><text x="1478" y="427" class="s">(2 replicas)</text>
+<text x="1160" y="474" class="s">SQL via Service</text>
+
+<text x="1090" y="537" class="s">PostgreSQL</text><text x="1090" y="553" class="s">Service</text>
+<text x="1300" y="547">task-app-db-0</text>
+<text x="1478" y="538" class="s">PostgreSQL</text><text x="1478" y="554" class="s">StatefulSet</text>
+<text x="1290" y="641" class="s">PersistentVolume</text><text x="1290" y="657" class="s">Claim (PVC)</text>
+<text x="1490" y="641" class="s">Persistent</text><text x="1490" y="657" class="s">Storage</text>
+
+<text x="30" y="750" class="h st" style="font-size:16px">4 · Azure Identity &amp; Access</text>
+<text x="52" y="784" class="s st" style="font-size:11px">Azure infra</text>
+<text x="52" y="804" class="s st" style="font-size:11px">CI/CD</text>
+<text x="52" y="824" class="s st" style="font-size:11px">running deployment</text>
+<text x="52" y="844" class="s st" style="font-size:11px">app component</text>
+<text x="425" y="745" class="s st">attached to Jenkins VM</text>
+<text x="415" y="812" class="s">Jenkins VM</text><text x="415" y="830" class="s">Managed Identity</text>
+<text x="675" y="812" class="s">Azure</text><text x="675" y="830" class="s">authentication</text>
+<text x="915" y="812" class="s">AKS cluster</text><text x="915" y="830" class="s">access</text>
+<text x="1185" y="745" class="s st">attached to AKS</text>
+<text x="1175" y="812" class="s">AKS kubelet</text><text x="1175" y="830" class="s">identity</text>
+<text x="1450" y="812" class="s">ACR image</text><text x="1450" y="830" class="s">pull access</text>
+</g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkODNlYWYyOS0wMmEwLTQwOWYtOTlhOS04MDk2MmQwNjkwYzUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIJNnAhQix04LTwXcWTooPUAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkNmM2MjgyNS05YjBhLTQyYmEtODk4My0wNDVjYTBiNjdlNzFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNogGJfa00s7fQzUeH7+Vrf0AAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggcm/jjdJIjCTnTgQxnc4S2QrwMv1xiY8/xUeUoemKAnWkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJ/OwlbBU/a5bWwd8+5GpFgAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIHWZQebVJ8JBeMSV1D85S4YoVhfwXbelZALDjHzV47gbZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSe5Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQ4M2VhZjI5LTAyYTAtNDA5Zi05OWE5LTgwOTYyZDA2OTBjNS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjRlMGJkNjZlLTgwOTEtNDgxMi05NjIxLTA1ZDIwZDk5Y2MyY3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCByb+ON0kiMJOdOBDGdzhLZCvAy/XGJjz/FR5Sh6YoCdaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggLiGBKR5IPfxAMuGVsKXmKjyP8vOSYXLZ7uhe0R+vNVOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggoW0apSX/7u/DxccbSfzCg7JOmUPC43qw9OgE9x3DPD50Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLAlhu2ewHavHS+eQY8zyRmaR217NJi2pq2DiErP7mvpqHzQI8c8/KDmfhr6EXuKwfV1faVDnIU/yMMcFaXexQY=</c2pa:manifest></metadata></svg>
