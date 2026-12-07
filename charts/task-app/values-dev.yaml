@@ -1,8 +1,9 @@
-# Laptop-friendly frontend count; keep two backend replicas for rolling updates.
 frontend:
   replicaCount: 1
+
 backend:
   replicaCount: 2
+
 database:
   persistence:
     size: 1Gi

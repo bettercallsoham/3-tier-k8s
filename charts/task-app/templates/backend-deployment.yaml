@@ -1,3 +1,4 @@
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -24,26 +25,80 @@ spec:
         checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
     spec:
       terminationGracePeriodSeconds: 30
+
+      initContainers:
+        - name: wait-for-postgres
+          image: {{ printf "%s:%s" .Values.backend.image.repository .Values.backend.image.tag | quote }}
+          imagePullPolicy: {{ .Values.backend.image.pullPolicy }}
+          command: ["sh", "-c"]
+          args:
+            - |
+              echo "Waiting for PostgreSQL at task-app-db:5432..."
+
+              until node -e '
+                const net = require("node:net");
+
+                const socket = net.createConnection({
+                  host: "task-app-db",
+                  port: 5432
+                });
+
+                socket.setTimeout(2000);
+
+                socket.once("connect", () => {
+                  console.log("PostgreSQL TCP connection successful");
+                  socket.end();
+                  process.exit(0);
+                });
+
+                socket.once("timeout", () => {
+                  socket.destroy();
+                  process.exit(1);
+                });
+
+                socket.once("error", () => {
+                  process.exit(1);
+                });
+              '; do
+                echo "PostgreSQL not ready. Retrying in 2 seconds..."
+                sleep 2
+              done
+
+              echo "PostgreSQL is reachable. Starting backend..."
+
       containers:
         - name: backend
           image: {{ printf "%s:%s" .Values.backend.image.repository .Values.backend.image.tag | quote }}
           imagePullPolicy: {{ .Values.backend.image.pullPolicy }}
+
           lifecycle:
             preStop:
               exec:
                 command: ["sh", "-c", "sleep 5"]
+
           ports:
             - name: http
               containerPort: {{ .Values.backend.containerPort }}
+
           envFrom:
             - configMapRef:
                 name: {{ include "taskapp.nameFor" (dict "root" . "suffix" "config") }}
+
           env:
             - name: PGPASSWORD
               valueFrom:
                 secretKeyRef:
                   name: {{ include "taskapp.dbSecretName" . }}
                   key: POSTGRES_PASSWORD
+
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 30
+
           readinessProbe:
             httpGet:
               path: /ready
@@ -51,6 +106,7 @@ spec:
             initialDelaySeconds: 3
             periodSeconds: 5
             timeoutSeconds: 3
+
           livenessProbe:
             httpGet:
               path: /health
@@ -58,5 +114,6 @@ spec:
             initialDelaySeconds: 10
             periodSeconds: 10
             timeoutSeconds: 3
+
           resources:
             {{- toYaml .Values.backend.resources | nindent 12 }}
